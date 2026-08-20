@@ -1,0 +1,37 @@
+{
+  "name": "Report",
+  "type": "object",
+  "properties": {
+    "post_id": {
+      "type": "string"
+    },
+    "post_content": {
+      "type": "string"
+    },
+    "author_name": {
+      "type": "string"
+    },
+    "reporter_id": {
+      "type": "string"
+    },
+    "reporter_name": {
+      "type": "string"
+    },
+    "reason": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "resolved"
+      ],
+      "default": "pending"
+    }
+  },
+  "required": [
+    "post_id",
+    "reporter_id",
+    "reason"
+  ]
+}

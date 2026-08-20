@@ -1,0 +1,30 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "MMDdIAeNk3NpzCXjX0Udw"
+uri = "file://.conversation/loop-social-app.zip"
+type = "unspecified"
+title = "Loop sosyal medya uygulaması"
+description = "Responsive sosyal medya arayüzü; index.html ve README.md içerir."
+logical_id = "6918b1b5-f161-416b-b41f-1adc3c302dbd"
+content_hash = "sha256:c373f748c2e9141b499e3a54b6bc45338168b64109ef7abc7432a388c64d6420"
+size = 5091
+mtime_ms = 1787175496536
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/conversation:b979a2a1-a2a0-46c1-9b9b-17e2c6b5173c/6918b1b5-f161-416b-b41f-1adc3c302dbd/968a6b7c-9552-4346-b98a-cceb68b9cc01"
+storage_version_token = "1787175507479097"
+content_type = "application/octet-stream"
+
+[[outputs]]
+id = "U1PqlZUabq4X7LklwsAgX"
+uri = "file://.conversation/social-app/index.html"
+type = "text"
+title = "Loop sosyal medya uygulaması — önizleme"
+description = "Tarayıcıda doğrudan çalıştırılabilir sosyal medya arayüzü önizlemesi."
+logical_id = "0a9947bf-0391-49c9-bd4b-c7fb026ecf43"
+content_hash = "sha256:fc9ecdaaadd29e6cf84de96021146c30447607f9d9785e9c92a260a8a6526835"
+size = 15311
+mtime_ms = 1787175490762
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/conversation:b979a2a1-a2a0-46c1-9b9b-17e2c6b5173c/0a9947bf-0391-49c9-bd4b-c7fb026ecf43/61ccaec3-10cd-40da-beb8-ec21fb0ab80d"
+storage_version_token = "1787175565529102"
+content_type = "text/html"

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f6f7fb" />
+  <title>Loop — Sosyal alanın</title>
+  <style>
+    :root {
+      --bg: #f6f7fb; --surface: #fff; --surface-2: #f0f2f7; --text: #171927;
+      --muted: #74798c; --line: #e7e9f0; --primary: #6c5ce7; --primary-soft: #eeeaff;
+      --pink: #ef6e9c; --shadow: 0 16px 45px rgba(31, 35, 67, .08);
+    }
+    [data-theme="dark"] {
+      --bg: #12131b; --surface: #1b1d28; --surface-2: #252837; --text: #f7f7fb;
+      --muted: #a4a8ba; --line: #303344; --primary-soft: #302c55; --shadow: 0 16px 45px rgba(0,0,0,.2);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, sans-serif; transition: background .2s; }
+    button, input, textarea { font: inherit; }
+    button { cursor: pointer; border: 0; }
+    .app { min-height: 100vh; display: grid; grid-template-columns: 250px minmax(420px, 680px) 290px; gap: 30px; max-width: 1380px; margin: auto; padding: 24px 28px; }
+    .sidebar { position: sticky; top: 24px; height: calc(100vh - 48px); display: flex; flex-direction: column; }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 23px; font-weight: 800; letter-spacing: -.8px; margin-bottom: 45px; }
+    .brand-mark { display: grid; place-items: center; width: 37px; height: 37px; border-radius: 13px; color: white; background: linear-gradient(135deg, var(--primary), var(--pink)); box-shadow: 0 8px 18px #6c5ce744; }
+    .nav { display: grid; gap: 9px; }
+    .nav button { display: flex; align-items: center; gap: 15px; color: var(--muted); background: transparent; padding: 12px 14px; border-radius: 13px; text-align: left; transition: .2s; }
+    .nav button:hover, .nav button.active { color: var(--primary); background: var(--primary-soft); font-weight: 700; }
+    .nav svg { width: 20px; height: 20px; }
+    .profile-mini { display: flex; align-items: center; gap: 10px; margin-top: auto; padding: 12px 5px; }
+    .avatar { width: 40px; height: 40px; flex: 0 0 auto; border-radius: 50%; object-fit: cover; background: linear-gradient(135deg,#f6b8a3,#8369eb); }
+    .avatar.small { width: 34px; height: 34px; }
+    .avatar.tiny { width: 30px; height: 30px; }
+    .profile-mini strong, .person strong { display: block; font-size: 13px; }
+    .profile-mini span, .person span { display: block; color: var(--muted); font-size: 12px; }
+    main { min-width: 0; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    .topbar h1 { margin: 0; font-size: 22px; letter-spacing: -.5px; }
+    .icon-btn { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; color: var(--muted); background: var(--surface); box-shadow: var(--shadow); }
+    .icon-btn:hover { color: var(--primary); }
+    .stories { display: flex; gap: 15px; padding: 3px 2px 25px; overflow-x: auto; }
+    .story { min-width: 70px; text-align: center; font-size: 11px; color: var(--muted); }
+    .story-ring { padding: 3px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--pink)); margin-bottom: 5px; }
+    .story-ring img { display: block; border: 3px solid var(--surface); }
+    .story:first-child .story-ring { background: var(--surface-2); position: relative; }
+    .story:first-child .story-ring:after { content: "+"; position: absolute; right: -3px; bottom: -2px; width: 19px; height: 19px; border-radius: 50%; color: white; background: var(--primary); font-size: 17px; line-height: 18px; }
+    .composer, .post, .side-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); }
+    .composer { padding: 17px; display: flex; gap: 12px; margin-bottom: 18px; }
+    .composer textarea { flex: 1; border: 0; outline: 0; color: var(--text); background: transparent; resize: none; padding: 8px 0; height: 45px; }
+    .composer-bottom { display: flex; justify-content: space-between; align-items: center; grid-column: 2; }
+    .composer-tools { color: var(--primary); display: flex; gap: 14px; }
+    .composer-tools button { background: none; color: inherit; padding: 4px; }
+    .primary { color: white; background: var(--primary); border-radius: 10px; padding: 10px 18px; font-weight: 700; }
+    .primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .post { padding: 18px; margin-bottom: 18px; }
+    .post-head { display: flex; align-items: center; gap: 10px; }
+    .post-head time { margin-left: auto; color: var(--muted); font-size: 12px; }
+    .post-text { margin: 16px 0; }
+    .post-image { width: 100%; max-height: 390px; object-fit: cover; border-radius: 14px; background: linear-gradient(135deg,#d8c7fa,#ffc5d2); }
+    .post-image.mountain { background: linear-gradient(180deg, #a3c7e9 0%, #d8e9f4 43%, #5f837f 44%, #253c42 100%); }
+    .post-image.mountain:after { content: ""; display: block; height: 280px; background: linear-gradient(135deg, transparent 48%, #334e59 49% 62%, transparent 63%), linear-gradient(35deg, transparent 50%, #698e89 51% 65%, transparent 66%); }
+    .post-actions { display: flex; gap: 22px; padding-top: 13px; }
+    .post-actions button { display: flex; align-items: center; gap: 6px; color: var(--muted); background: none; }
+    .post-actions button:hover, .post-actions button.liked { color: var(--pink); }
+    .post-actions button:last-child { margin-left: auto; }
+    .comments { display: none; margin-top: 13px; border-top: 1px solid var(--line); padding-top: 12px; }
+    .comments.open { display: flex; gap: 8px; }
+    .comments input, .search input { width: 100%; border: 0; outline: 0; border-radius: 10px; background: var(--surface-2); color: var(--text); padding: 9px 12px; }
+    .comments button { background: var(--primary); color: white; border-radius: 9px; padding: 0 12px; }
+    .rightbar { padding-top: 55px; }
+    .search { display: flex; align-items: center; gap: 8px; background: var(--surface-2); border-radius: 12px; padding: 0 12px; color: var(--muted); margin-bottom: 20px; }
+    .search input { background: transparent; padding-left: 0; }
+    .side-card { padding: 18px; margin-bottom: 17px; }
+    .side-card h3 { margin: 0 0 15px; font-size: 15px; }
+    .person { display: flex; align-items: center; gap: 9px; margin: 13px 0; }
+    .follow { margin-left: auto; color: var(--primary); background: var(--primary-soft); border-radius: 8px; padding: 6px 10px; font-size: 12px; font-weight: 700; }
+    .trend { display: block; padding: 9px 0; color: var(--text); text-decoration: none; }
+    .trend span { display: block; color: var(--muted); font-size: 12px; }
+    .mobile-nav { display: none; }
+    @media (max-width: 1050px) { .app { grid-template-columns: 75px minmax(420px, 680px); justify-content: center; } .brand { justify-content: center; } .brand span, .nav button span, .profile-mini div { display: none; } .nav button { justify-content: center; } .rightbar { display: none; } }
+    @media (max-width: 650px) { .app { display: block; padding: 16px 13px 78px; } .sidebar { display: none; } .topbar { margin-bottom: 16px; } .topbar h1 { font-size: 20px; } .composer, .post { border-radius: 15px; } .mobile-nav { display: flex; position: fixed; z-index: 5; bottom: 0; left: 0; right: 0; height: 62px; justify-content: space-around; align-items: center; background: var(--surface); border-top: 1px solid var(--line); } .mobile-nav button { background: none; color: var(--muted); } .mobile-nav button.active { color: var(--primary); } .post-image.mountain:after { height: 230px; } }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">↗</div><span>loop</span></div>
+      <nav class="nav">
+        <button class="active" onclick="selectNav(this)"><span>⌂</span><span>Ana sayfa</span></button>
+        <button onclick="selectNav(this)"><span>⌕</span><span>Keşfet</span></button>
+        <button onclick="selectNav(this)"><span>♡</span><span>Bildirimler</span></button>
+        <button onclick="selectNav(this)"><span>✉</span><span>Mesajlar</span></button>
+        <button onclick="selectNav(this)"><span>▣</span><span>Kaydedilenler</span></button>
+      </nav>
+      <div class="profile-mini">
+        <img class="avatar small" src="https://i.pravatar.cc/100?img=12" alt="Profil">
+        <div><strong>Deniz Kaya</strong><span>@denizkaya</span></div>
+        <button class="icon-btn" aria-label="Ayarlar">•••</button>
+      </div>
+    </aside>
+    <main>
+      <header class="topbar"><h1>Ana sayfa</h1><button class="icon-btn" onclick="toggleTheme()" aria-label="Tema değiştir">☾</button></header>
+      <section class="stories" aria-label="Hikâyeler">
+        <div class="story"><div class="story-ring"><img class="avatar" src="https://i.pravatar.cc/100?img=12" alt=""></div><span>Hikâyen</span></div>
+        <div class="story"><div class="story-ring"><img class="avatar" src="https://i.pravatar.cc/100?img=32" alt=""></div><span>Selin</span></div>
+        <div class="story"><div class="story-ring"><img class="avatar" src="https://i.pravatar.cc/100?img=47" alt=""></div><span>Arda</span></div>
+        <div class="story"><div class="story-ring"><img class="avatar" src="https://i.pravatar.cc/100?img=5" alt=""></div><span>Melis</span></div>
+        <div class="story"><div class="story-ring"><img class="avatar" src="https://i.pravatar.cc/100?img=14" alt=""></div><span>Emre</span></div>
+      </section>
+      <form class="composer" onsubmit="publish(event)">
+        <img class="avatar" src="https://i.pravatar.cc/100?img=12" alt="">
+        <textarea id="composerText" placeholder="Aklından neler geçiyor?" aria-label="Yeni gönderi"></textarea>
+        <div class="composer-bottom"><div class="composer-tools"><button type="button">▧</button><button type="button">☺</button><button type="button">⌖</button></div><button class="primary">Paylaş</button></div>
+      </form>
+      <div id="feed">
+        <article class="post">
+          <div class="post-head"><img class="avatar small" src="https://i.pravatar.cc/100?img=32" alt=""><div><strong>Selin Aydın</strong><span>@selinaydin · 2s</span></div><time>•••</time></div>
+          <p class="post-text">Bugün üretmek için güzel bir gün. Küçük adımlar, büyük değişimler yaratıyor. ✨</p>
+          <div class="post-actions"><button onclick="like(this)">♡ <span>128</span></button><button onclick="comment(this)">◌ <span>24</span></button><button>↗ <span>Paylaş</span></button><button>♧</button></div>
+          <div class="comments"><input placeholder="Yorumunu yaz..."><button onclick="addComment(this)">Gönder</button></div>
+        </article>
+        <article class="post">
+          <div class="post-head"><img class="avatar small" src="https://i.pravatar.cc/100?img=47" alt=""><div><strong>Arda Demir</strong><span>@ardademir · 38dk</span></div><time>•••</time></div>
+          <p class="post-text">Hafta sonu rotası belli: biraz doğa, biraz kahve. Başka önerisi olan? ☕</p>
+          <div class="post-image mountain" role="img" aria-label="Dağ manzarası"></div>
+          <div class="post-actions"><button onclick="like(this)">♡ <span>86</span></button><button onclick="comment(this)">◌ <span>11</span></button><button>↗ <span>Paylaş</span></button><button>♧</button></div>
+          <div class="comments"><input placeholder="Yorumunu yaz..."><button onclick="addComment(this)">Gönder</button></div>
+        </article>
+      </div>
+    </main>
+    <aside class="rightbar">
+      <label class="search">⌕<input id="search" oninput="filterFeed()" placeholder="Ara"></label>
+      <section class="side-card"><h3>Takip edebileceğin kişiler</h3>
+        <div class="person"><img class="avatar tiny" src="https://i.pravatar.cc/100?img=5" alt=""><div><strong>Melis Yılmaz</strong><span>@melisy</span></div><button class="follow" onclick="follow(this)">Takip et</button></div>
+        <div class="person"><img class="avatar tiny" src="https://i.pravatar.cc/100?img=14" alt=""><div><strong>Emre Can</strong><span>@emrecan</span></div><button class="follow" onclick="follow(this)">Takip et</button></div>
+        <div class="person"><img class="avatar tiny" src="https://i.pravatar.cc/100?img=20" alt=""><div><strong>İrem Su</strong><span>@iremsu</span></div><button class="follow" onclick="follow(this)">Takip et</button></div>
+      </section>
+      <section class="side-card"><h3>Gündemdekiler</h3><a class="trend" href="#"><b>#tasarım</b><span>2.4B gönderi</span></a><a class="trend" href="#"><b>#haftasonu</b><span>18.6B gönderi</span></a><a class="trend" href="#"><b>#üretkenlik</b><span>9.1B gönderi</span></a></section>
+    </aside>
+  </div>
+  <nav class="mobile-nav"><button class="active">⌂</button><button>⌕</button><button>＋</button><button>♡</button><button>◉</button></nav>
+  <script>
+    const feed = document.getElementById('feed');
+    function like(btn) { btn.classList.toggle('liked'); const n = btn.querySelector('span'); n.textContent = +n.textContent + (btn.classList.contains('liked') ? 1 : -1); btn.firstChild.textContent = btn.classList.contains('liked') ? '♥ ' : '♡ '; }
+    function comment(btn) { btn.closest('.post').querySelector('.comments').classList.toggle('open'); }
+    function addComment(btn) { const input = btn.previousElementSibling; if (input.value.trim()) { input.value = ''; btn.closest('.comments').insertAdjacentHTML('beforeend', '<small style="color:var(--muted);margin-top:8px">Yorumun eklendi ✓</small>'); } }
+    function follow(btn) { btn.textContent = btn.textContent === 'Takip et' ? 'Takipte' : 'Takip et'; btn.style.opacity = btn.textContent === 'Takipte' ? '.65' : '1'; }
+    function publish(e) { e.preventDefault(); const text = document.getElementById('composerText').value.trim(); if (!text) return; feed.insertAdjacentHTML('afterbegin', `<article class="post"><div class="post-head"><img class="avatar small" src="https://i.pravatar.cc/100?img=12" alt=""><div><strong>Deniz Kaya</strong><span>@denizkaya · şimdi</span></div><time>•••</time></div><p class="post-text">${text.replace(/[<>&]/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]))}</p><div class="post-actions"><button onclick="like(this)">♡ <span>0</span></button><button onclick="comment(this)">◌ <span>0</span></button><button>↗ <span>Paylaş</span></button><button>♧</button></div><div class="comments"><input placeholder="Yorumunu yaz..."><button onclick="addComment(this)">Gönder</button></div></article>`); document.getElementById('composerText').value = ''; }
+    function toggleTheme() { document.documentElement.dataset.theme = document.documentElement.dataset.theme === 'dark' ? '' : 'dark'; }
+    function selectNav(btn) { document.querySelectorAll('.nav button').forEach(x => x.classList.remove('active')); btn.classList.add('active'); }
+    function filterFeed() { const q = document.getElementById('search').value.toLowerCase(); document.querySelectorAll('.post').forEach(p => p.style.display = p.textContent.toLowerCase().includes(q) ? '' : 'none'); }
+  </script>
+</body>
+</html>

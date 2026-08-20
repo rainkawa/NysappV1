@@ -1,0 +1,31 @@
+{
+  "name": "AppSetting",
+  "type": "object",
+  "properties": {
+    "app_name": {
+      "type": "string",
+      "default": "Threads"
+    },
+    "tagline": {
+      "type": "string"
+    },
+    "max_post_length": {
+      "type": "number",
+      "default": 500
+    },
+    "allow_new_posts": {
+      "type": "boolean",
+      "default": true
+    },
+    "maintenance_mode": {
+      "type": "boolean",
+      "default": false
+    },
+    "announcement": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "app_name"
+  ]
+}
