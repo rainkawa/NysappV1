@@ -1,16 +1,12 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { Outlet, Link, useLocation } from "react-router-dom";
-import { base44 } from "@/api/base44Client";
 import { Home, Search, Bell, MessageCircle, User as UserIcon, ShieldCheck, LogOut, BadgeCheck } from "lucide-react";
 import AuthorBadge from "@/components/posts/AuthorBadge";
+import { useAuth } from "@/lib/AuthContext";
 
 export default function Layout() {
-  const [user, setUser] = useState(null);
+  const { user, logout } = useAuth();
   const location = useLocation();
-
-  useEffect(() => {
-    base44.auth.me().then(setUser).catch(() => setUser(null));
-  }, []);
 
   const items = [
     { to: "/", icon: Home },
@@ -24,7 +20,7 @@ export default function Layout() {
     <div className="min-h-screen bg-black text-white">
       <header className="sticky top-0 z-20 flex items-center justify-between border-b border-white/[0.07] bg-black/80 px-5 py-3 backdrop-blur-xl">
         <Link to="/" className="flex items-center gap-1.5 font-display text-lg font-semibold tracking-tight">
-          Threads
+          Nysapp
           {user?.role === "admin" && <AuthorBadge role="admin" />}
         </Link>
         <div className="flex items-center gap-2">
@@ -36,7 +32,7 @@ export default function Layout() {
               <ShieldCheck className="h-3.5 w-3.5" /> Yönetim Paneli
             </Link>
           )}
-          <button onClick={() => base44.auth.logout("/login")} className="p-2 text-white/40 hover:text-white">
+          <button onClick={() => logout()} className="p-2 text-white/40 hover:text-white">
             <LogOut className="h-4 w-4" />
           </button>
         </div>

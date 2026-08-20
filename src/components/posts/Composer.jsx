@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import { base44 } from "@/api/base44Client";
 import { Button } from "@/components/ui/button";
 import { ImagePlus, Video as VideoIcon, Loader2, X } from "lucide-react";
 
@@ -32,7 +31,7 @@ export default function Composer({ user, parent, maxLength = 500, onDone }) {
     setBusy(true); setError("");
     try {
       const uploaded = await Promise.all(
-        slice.map((f) => base44.integrations.Core.UploadFile({ file: f }).then((r) => ({ url: r.file_url, type: "image" })))
+        slice.map((f) => Promise.resolve({ url: URL.createObjectURL(f), type: "image" }))
       );
       setMedia((m) => [...m, ...uploaded]);
     } catch { setError("Yükleme hatası"); }
@@ -50,8 +49,7 @@ export default function Composer({ user, parent, maxLength = 500, onDone }) {
         setError(`Video en fazla ${MAX_VIDEO_SECONDS} sn olmalı (süre: ${Math.round(duration)} sn)`);
         setBusy(false); e.target.value = ""; return;
       }
-      const { file_url } = await base44.integrations.Core.UploadFile({ file });
-      setMedia((m) => m.filter((x) => x.type !== "video").concat({ url: file_url, type: "video" }));
+      setMedia((m) => m.filter((x) => x.type !== "video").concat({ url: URL.createObjectURL(file), type: "video" }));
     } catch { setError("Video yüklenemedi"); }
     setBusy(false);
     e.target.value = "";
@@ -62,20 +60,11 @@ export default function Composer({ user, parent, maxLength = 500, onDone }) {
   const submit = async () => {
     if ((!text.trim() && media.length === 0) || busy) return;
     setBusy(true);
-    await base44.entities.Post.create({
-      content: text.trim().slice(0, maxLength),
-      media,
-      author_id: user.id,
-      author_name: user.display_name || user.full_name || user.email,
-      author_handle: user.handle || (user.email || "").split("@")[0],
-      author_avatar: user.avatar_url || undefined,
-      author_role: user.role || "user",
-      author_verified: !!user.is_verified,
-      parent_id: parent?.id || undefined,
+    await fetch("/api/posts", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ body: text.trim().slice(0, maxLength) }),
     });
-    if (parent) {
-      await base44.entities.Post.update(parent.id, { replies_count: (parent.replies_count || 0) + 1 });
-    }
     setText(""); setMedia([]); setBusy(false);
     onDone && onDone();
   };

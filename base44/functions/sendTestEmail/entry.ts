@@ -13,7 +13,7 @@ export default async function(req) {
     }
     await base44.asServiceRole.integrations.Core.SendEmail({
       to,
-      subject: 'Threads - Test e-postası',
+      subject: 'Nysapp - Test e-postası',
       body: '<p>Bu, yönetim panelinden gönderilen bir test e-postasıdır.</p><p>E-posta sunucusu çalışıyor.</p>',
     });
     return Response.json({ ok: true });

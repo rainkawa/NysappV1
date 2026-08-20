@@ -4,7 +4,7 @@
   "properties": {
     "app_name": {
       "type": "string",
-      "default": "Threads"
+      "default": "Nysapp"
     },
     "tagline": {
       "type": "string"

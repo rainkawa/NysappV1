@@ -7,7 +7,7 @@ import { Loader2 } from "lucide-react";
 
 export default function AdminSettings({ settings, reload }) {
   const [form, setForm] = useState({
-    app_name: settings?.app_name || "Threads",
+    app_name: settings?.app_name || "Nysapp",
     tagline: settings?.tagline || "",
     max_post_length: settings?.max_post_length || 500,
     allow_new_posts: settings?.allow_new_posts !== false,

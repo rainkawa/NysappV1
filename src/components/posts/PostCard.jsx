@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import { Heart, MessageCircle, Repeat2, MoreHorizontal, Trash2 } from "lucide-react";
 import { formatDistanceToNowStrict } from "date-fns";
 import { tr } from "date-fns/locale";
-import { base44 } from "@/api/base44Client";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import MediaCarousel from "./MediaCarousel";
 import AuthorBadge from "./AuthorBadge";
@@ -16,33 +15,11 @@ export default function PostCard({ post, user, liked, onLike, myRepostId, onRepo
   const nameCls = isAdmin ? "text-rose-400" : "text-white";
 
   const doRepost = async () => {
-    if (!user) return;
-    if (myRepostId) {
-      await base44.entities.Post.delete(myRepostId);
-      await base44.entities.Post.update(post.id, { reposts_count: Math.max(0, (post.reposts_count || 0) - 1) });
-    } else {
-      await base44.entities.Post.create({
-        content: "",
-        author_id: user.id,
-        author_name: user.display_name || user.full_name || user.email,
-        author_handle: user.handle || (user.email || "").split("@")[0],
-        author_avatar: user.avatar_url || undefined,
-        author_role: user.role || "user",
-        author_verified: !!user.is_verified,
-        repost_of_id: post.id,
-        repost_of_name: post.author_name,
-        repost_of_handle: post.author_handle,
-        repost_of_content: post.content,
-        repost_of_media: post.media || (post.image_url ? [{ url: post.image_url, type: "image" }] : []),
-      });
-      await base44.entities.Post.update(post.id, { reposts_count: (post.reposts_count || 0) + 1 });
-    }
-    onRepostChange && onRepostChange();
+    return;
   };
 
   const remove = async () => {
-    await base44.entities.Post.delete(post.id);
-    onDelete && onDelete();
+    return;
   };
 
   return (
