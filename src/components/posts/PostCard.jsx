@@ -15,7 +15,9 @@ export default function PostCard({ post, user, liked, onLike, myRepostId, onRepo
   const nameCls = isAdmin ? "text-rose-400" : "text-white";
 
   const doRepost = async () => {
-    return;
+    if (!user) return;
+    await fetch(`/api/posts/${post.id}/repost`, { method: "POST" });
+    onRepostChange && onRepostChange();
   };
 
   const remove = async () => {

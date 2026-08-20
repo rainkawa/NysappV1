@@ -50,8 +50,9 @@ export const AuthProvider = ({ children }) => {
     setIsAuthenticated(false);
 
     if (shouldRedirect) {
-      // Use the SDK's logout method which handles token cleanup and redirect
-      window.location.href = '/login';
+      fetch('/api/auth/logout', { method: 'POST' }).finally(() => {
+        window.location.href = '/login';
+      });
     } else {
       // Just remove the token without redirect
       setAuthChecked(true);
