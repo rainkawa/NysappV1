@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -7,7 +7,6 @@ import { UserPlus, Mail, Lock, User, Loader2 } from "lucide-react";
 import AuthLayout from "@/components/AuthLayout";
 
 export default function Register() {
-  const navigate = useNavigate();
   const [form, setForm] = useState({ displayName: "", email: "", password: "", confirm: "" });
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -26,7 +25,7 @@ export default function Register() {
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Kayıt oluşturulamadı.");
-      navigate("/");
+      window.location.href = "/";
     } catch (err) {
       setError(err.message);
     } finally {
